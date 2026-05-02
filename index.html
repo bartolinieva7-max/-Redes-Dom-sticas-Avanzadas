@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>Evaluación: Arquitectura de Redes Domésticas Avanzadas</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #fce4ec 0%, #fff3e0 50%, #e0f2f1 100%);
+            font-family: 'Segoe UI', 'Roboto', 'Poppins', system-ui, sans-serif;
+            padding: 1rem;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .quiz-wrapper {
+            max-width: 880px;
+            width: 100%;
+            margin: 0 auto;
+            background: #fffffff0;
+            backdrop-filter: blur(2px);
+            border-radius: 2rem;
+            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.25);
+            padding: 1.8rem;
+            transition: all 0.2s;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 1.2rem;
+            border-bottom: 4px solid #ff8c42;
+            padding-bottom: 0.7rem;
+        }
+
+        .header h1 {
+            font-size: 1.8rem;
+            background: linear-gradient(135deg, #1e6f9f, #e67e22);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: -0.2px;
+        }
+
+        .sub {
+            color: #e67e22;
+            font-size: 0.85rem;
+            margin-top: 0.2rem;
+            font-weight: 600;
+        }
+
+        .progress-area {
+            background: #e6e0f0;
+            border-radius: 2rem;
+            padding: 0.5rem 1rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+            color: #1a4a6e;
+            font-weight: 700;
+        }
+
+        .question-counter {
+            font-weight: 800;
+            background: #ffcc88;
+            padding: 0.2rem 0.8rem;
+            border-radius: 40px;
+            color: #5a3a1a;
+        }
+
+        .score-badge {
+            background: #88ccaa;
+            padding: 0.2rem 0.8rem;
+            border-radius: 40px;
+            font-weight: 700;
+            color: #1a4a2e;
+        }
+
+        .question-card {
+            background: #ffffff;
+            border-radius: 1.5rem;
+            padding: 1.3rem;
+            margin-bottom: 1.2rem;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+            border-left: 8px solid #ff8c42;
+            border-right: 1px solid #f0e0d0;
+        }
+
+        .question-text {
+            font-size: 1.08rem;
+            font-weight: 800;
+            color: #2c3e66;
+            margin-bottom: 1.2rem;
+            line-height: 1.4;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .option {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.8rem;
+            cursor: pointer;
+            padding: 0.6rem 0.8rem;
+            border-radius: 1rem;
+            background: #fefaf5;
+            border: 2px solid #e0d0c0;
+            transition: all 0.15s;
+        }
+
+        .option:hover {
+            background: #fff4e6;
+            border-color: #ffaa66;
+            transform: scale(1.01);
+        }
+
+        input[type="radio"] {
+            appearance: none;
+            -webkit-appearance: none;
+            width: 1.2rem;
+            height: 1.2rem;
+            border: 2px solid #e67e22;
+            border-radius: 50%;
+            margin-top: 0.1rem;
+            cursor: pointer;
+            background: white;
+            flex-shrink: 0;
+        }
+
+        input[type="radio"]:checked {
+            background-color: #e67e22;
+            border-color: #e67e22;
+            box-shadow: inset 0 0 0 3px white;
+        }
+
+        .option label {
+            flex: 1;
+            font-size: 0.95rem;
+            line-height: 1.4;
+            cursor: pointer;
+            color: #2c3e66;
+            font-weight: 600;
+        }
+
+        .feedback {
+            margin-top: 0.8rem;
+            padding: 0.7rem 1rem;
+            border-radius: 1rem;
+            font-size: 0.85rem;
+            background: #fef7e8;
+            border-left: 5px solid;
+            line-height: 1.4;
+            color: #2c3e50;
+        }
+
+        .feedback.correct {
+            border-left-color: #44aa66;
+            background: #e0ffe8;
+        }
+
+        .feedback.incorrect {
+            border-left-color: #ff6666;
+            background: #ffe6e6;
+        }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .btn {
+            border: none;
+            background: #ddd0c0;
+            color: #4a3a2a;
+            font-weight: 800;
+            padding: 0.6rem 1.3rem;
+            border-radius: 60px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+
+        .btn-primary {
+            background: #3a86ff;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #2a6ad0;
+            transform: scale(1.02);
+        }
+
+        .btn-secondary {
+            background: #e67e22;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #d46a10;
+        }
+
+        .btn-reset {
+            background: #cc6644;
+            color: white;
+        }
+
+        .btn-reset:hover {
+            background: #aa4422;
+        }
+
+        .btn-success {
+            background: #44aa66;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #338855;
+        }
+
+        .results-area {
+            margin-top: 1.5rem;
+            background: #fff2e0;
+            border-radius: 1.2rem;
+            padding: 1rem;
+            border: 2px solid #ffaa33;
+            display: none;
+        }
+
+        .results-area h3 {
+            color: #cc5500;
+            margin-bottom: 0.5rem;
+        }
+
+        .result-summary {
+            font-size: 1rem;
+            margin-bottom: 1rem;
+            text-align: center;
+            font-weight: bold;
+            color: #1f4a2e;
+        }
+
+        .result-detail {
+            max-height: 280px;
+            overflow-y: auto;
+            font-size: 0.8rem;
+        }
+
+        .result-item {
+            padding: 0.4rem;
+            border-bottom: 1px solid #ffd9a0;
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        footer {
+            text-align: center;
+            font-size: 0.7rem;
+            margin-top: 1.2rem;
+            color: #aa8855;
+        }
+
+        @media (max-width: 600px) {
+            .quiz-wrapper {
+                padding: 1rem;
+            }
+            .question-text {
+                font-size: 0.98rem;
+            }
+            .option label {
+                font-size: 0.88rem;
+            }
+            .btn {
+                padding: 0.5rem 1rem;
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="quiz-wrapper">
+    <div class="header">
+        <h1>🏠 Redes Domésticas Avanzadas</h1>
+        <div class="sub">Ethernet, WiFi 7, MoCA, PLC, fibra óptica y arquitectura híbrida</div>
+    </div>
+
+    <div class="progress-area">
+        <span class="question-counter" id="questionCounter">Pregunta 1 / 20</span>
+        <span class="score-badge" id="liveScore">✅ Aciertos: 0</span>
+    </div>
+
+    <div id="questionContainer"></div>
+
+    <div class="nav-buttons">
+        <button id="prevBtn" class="btn btn-secondary">◀ Anterior</button>
+        <button id="nextBtn" class="btn btn-primary">Siguiente ▶</button>
+        <button id="resetBtn" class="btn btn-reset">⟳ Reiniciar</button>
+        <button id="finalScoreBtn" class="btn btn-success">📊 Ver total</button>
+    </div>
+
+    <div id="resultsPanel" class="results-area"></div>
+    <footer>📌 Selecciona una opción → retroalimentación inmediata. Al finalizar, revisa tu puntuación.</footer>
+</div>
+
+<script>
+    // ==================== DATOS DEL CUESTIONARIO (20 preguntas) ====================
+    const questionsData = [
+        { text: "Un cliente reporta que su red Ethernet de Categoría 6a, instalada recientemente para gaming, presenta micro-cortes y una velocidad inestable a pesar de estar a solo 40 metros del switch. Usted descubre que el cable fue pasado por el mismo ducto que las líneas eléctricas de la cocina. ¿Cuál es la solución técnica más eficiente y menos invasiva según los pilares de la arquitectura híbrida?",
+          options: ["Reemplazar por Cat. 8 para aprovechar el blindaje S/FTP.", "Instalar un sistema Mesh inalámbrico para evitar el ruido eléctrico.", "Sustituir el tramo por Fibra Óptica Plástica (POF).", "Re-crimpar los conectores usando la norma T568A para mejorar la cancelación de ruido."],
+          correct: "c",
+          explanation: "Correcta (c): La Fibra Óptica Plástica (POF) es inmune al ruido electromagnético y puede compartir ductos con la red eléctrica sin degradación de señal."
+        },
+        { text: "En un despliegue de WiFi 7, se desea maximizar el rendimiento de un dispositivo que requiere latencia ultrabaja para aplicaciones de Realidad Virtual. ¿Qué característica técnica específica del estándar 802.11be debería priorizarse en la configuración?",
+          options: ["El uso exclusivo de la banda de 2.4 GHz para mayor penetración de muros.", "La activación de Multi-Link Operation (MLO) para transmitir por múltiples bandas simultáneamente.", "La reducción del ancho de banda del canal a 20 MHz para minimizar la interferencia.", "El despliegue de nodos en configuración Daisy-Chain para extender el alcance."],
+          correct: "b",
+          explanation: "Correcta (b): MLO permite transmitir simultáneamente por múltiples bandas (2.4, 5 y 6 GHz), reduciendo drásticamente la latencia."
+        },
+        { text: "Se planea instalar una cámara IP de alta resolución en un exterior donde no hay tomas de corriente. El switch principal es compatible con PoE+ (802.3at). Al conectar la cámara y un punto de acceso WiFi 7 adicional, el sistema falla. ¿Cuál es el diagnóstico más probable?",
+          options: ["El cable Cat. 6a es demasiado grueso para transportar energía PoE.", "Se ha excedido el 'Power Budget' del estándar 802.3at; se requiere un switch PoE++ (802.3bt).", "La norma T568B utilizada en el crimpado no soporta la transmisión de energía.", "La distancia de 10 metros es insuficiente para que el protocolo PoE se negocie correctamente."],
+          correct: "b",
+          explanation: "Correcta (b): Dispositivos de alto consumo pueden requerir hasta 90W, solo cubiertos por PoE++ (802.3bt)."
+        },
+        { text: "Durante la certificación de un cableado Cat. 7 S/FTP, el tester LAN indica continuidad en los 8 hilos, pero el rendimiento de datos es inferior a 1 Gbps. ¿Qué paso crítico de la 'Guía Práctica' se omitió probablemente?",
+          options: ["El uso de una canalización de PVC en lugar de metal.", "La verificación del apantallamiento (GND) en la terminación del conector.", "El cumplimiento del radio de curvatura máximo durante el tendido.", "El uso de un pasacables lubricado."],
+          correct: "b",
+          explanation: "Correcta (b): En cables apantallados S/FTP es vital verificar el apantallamiento (GND) para reducir interferencias."
+        },
+        { text: "Un hogar de tres pisos construido con hormigón armado presenta 'zonas muertas' totales en el sótano. No hay ductos de red disponibles, pero existe una instalación de televisión por cable (coaxial) antigua pero funcional. ¿Cuál es la tecnología de backhaul recomendada?",
+          options: ["Power Line Communication (PLC) HomePlug AV2.", "Repetidores WiFi convencionales en cada piso.", "MoCA 2.5 (Multimedia over Coax).", "Incrementar la potencia de transmisión del router principal a 40dB."],
+          correct: "c",
+          explanation: "Correcta (c): MoCA 2.5 utiliza cableado coaxial existente para crear una red troncal estable y rápida (>2.5 Gbps)."
+        },
+        { text: "Usted está diseñando una red para una oficina doméstica que procesará backups masivos hacia un NAS. El servidor y la estación de trabajo están en la misma habitación, a 20 metros de distancia. ¿Qué medio físico ofrece el mayor rendimiento teórico según el material?",
+          options: ["Ethernet Cat. 6a (10 Gbps).", "Fibra POF (1 Gbps).", "WiFi 7 con canales de 320 MHz (<5 Gbps).", "Ethernet Cat. 8 (40 Gbps)."],
+          correct: "d",
+          explanation: "Correcta (d): Cat. 8 ofrece hasta 40 Gbps en distancias cortas (hasta 30 metros), ideal para centros de datos domésticos."
+        },
+        { text: "En un sistema Mesh inalámbrico con cuatro nodos (A, B, C, D), el nodo D tiene una latencia significativamente mayor que los demás. La topología actual es A -> B -> C -> D. ¿Cómo debería reestructurarse la red para optimizarla?",
+          options: ["Cambiar a una topología en estrella donde B, C y D apunten directamente al nodo principal A.", "Reemplazar todos los nodos por routers con antenas de mayor ganancia.", "Desactivar la banda de 6 GHz para obligar al tráfico a usar 2.4 GHz.", "Colocar el nodo D detrás de un espejo para reflejar la señal hacia C."],
+          correct: "a",
+          explanation: "Correcta (a): El 'Daisy-Chain Excesivo' degrada la señal; la topología en estrella minimiza latencia."
+        },
+        { text: "¿Por qué se considera que 'cablear lo inmóvil' es una regla de oro para mejorar el rendimiento de los dispositivos móviles (tablets/teléfonos)?",
+          options: ["Porque el cable Ethernet transmite una señal WiFi más potente a través del aire.", "Porque libera el espectro radioeléctrico congestionado para los dispositivos que realmente necesitan movilidad.", "Porque los cables actúan como antenas pasivas que mejoran la cobertura en la habitación.", "Porque reduce el consumo eléctrico del router principal."],
+          correct: "b",
+          explanation: "Correcta (b): Al cablear dispositivos fijos, se descongestionan las bandas inalámbricas para móviles."
+        },
+        { text: "Un despliegue de PLC (Power Line Communication) muestra un rendimiento excelente durante el día, pero cae drásticamente por la noche cuando se encienden las luces LED y el sistema de climatización. ¿Cuál es la limitación arquitectónica presente?",
+          options: ["Interferencia de radiofrecuencia proveniente de satélites.", "Sensibilidad al ruido de electrodomésticos con motor y fuentes conmutadas.", "El estándar HomePlug AV2 no es compatible con la oscuridad.", "Los cables eléctricos se sobrecalientan y aumentan la resistencia al dato."],
+          correct: "b",
+          explanation: "Correcta (b): PLC es sensible al ruido eléctrico generado por electrodomésticos, causando variabilidad en estabilidad."
+        },
+        { text: "Al configurar un sistema de 'Seamless Roaming', ¿qué combinación de protocolos asegura que un dispositivo móvil cambie de nodo sin interrupción de la sesión?",
+          options: ["WPA2 / WPA3 Personal.", "IEEE 802.11k, 802.11v y 802.11r.", "TCP/IP y DHCP estático.", "CSMA/CA y 4K QAM."],
+          correct: "b",
+          explanation: "Correcta (b): 802.11k (reportes de radio), 802.11v (gestión de red) y 802.11r (transición rápida) permiten roaming transparente."
+        },
+        { text: "¿Cuál es el riesgo técnico principal de exceder el radio de curvatura de un cable Ethernet durante la instalación en una canalización estrecha?",
+          options: ["El cable podría derretirse debido a la fricción.", "Se pueden romper los pares trenzados internos, afectando la integridad de la señal.", "El color de la chaqueta del cable podría cambiar, invalidando la norma T568B.", "La señal viajaría más lento al tener que 'dar la vuelta' por la curva."],
+          correct: "b",
+          explanation: "Correcta (b): La guía advierte no exceder el radio de curvatura para evitar rotura de pares internos."
+        },
+        { text: "En la 'Matriz de Decisión del Arquitecto', ¿en qué escenario es preferible el uso de WiFi 7 sobre una solución cableada de Categoría 6a?",
+          options: ["En una PC de escritorio dedicada exclusivamente al Gaming profesional.", "En dispositivos móviles y laptops en entornos con alta densidad de redes vecinas (departamentos).", "Para interconectar dos edificios a 500 metros de distancia.", "Cuando el presupuesto es extremadamente bajo y no se requiere estabilidad."],
+          correct: "b",
+          explanation: "Correcta (b): WiFi 7 con banda de 6 GHz alivia congestión en entornos densos, ideal para dispositivos móviles."
+        },
+        { text: "Un técnico decide usar cable Cat. 7 para una instalación doméstica estándar. ¿Qué ventaja técnica real está obteniendo en comparación con Cat. 6a según la anatomía del cable?",
+          options: ["Capacidad de alcanzar 100 Gbps a 100 metros.", "Un blindaje superior por par (S/FTP) que mejora la calidad de la señal en ductos ruidosos.", "Mayor flexibilidad para radios de curvatura extremos.", "Compatibilidad con conectores USB-C de forma nativa."],
+          correct: "b",
+          explanation: "Correcta (b): Cat. 7 cuenta con blindaje S/FTP, reduciendo interferencias más significativamente que Cat. 6a."
+        },
+        { text: "¿Cuál es la principal diferencia operativa entre la Fibra Óptica de Vidrio (FTTH) y la Fibra Óptica Plástica (POF) en una arquitectura residencial?",
+          options: ["La FTTH se usa para conexiones internas y la POF para la conexión al ISP.", "La FTTH es inmune a interferencias, mientras que la POF es sensible al ruido eléctrico.", "La FTTH requiere herramientas de fusión especializadas, mientras que la POF permite una instalación simple sin herramientas complejas.", "La POF ofrece velocidades simétricas masivas de hasta 10 Gbps."],
+          correct: "c",
+          explanation: "Correcta (c): POF es práctica para backhaul interno sin herramientas complejas, a diferencia de la delicada fibra de vidrio."
+        },
+        { text: "Se desea optimizar una red Mesh inalámbrica que utiliza 'Backhaul Dedicado'. ¿A qué se refiere este término técnicamente?",
+          options: ["A que el router principal tiene una fuente de poder dedicada.", "Al uso de una banda inalámbrica reservada (o cable) exclusivamente para la comunicación entre nodos.", "A que solo un usuario a la vez puede usar la red.", "A que la red solo funciona para dispositivos de una marca específica."],
+          correct: "b",
+          explanation: "Correcta (b): El backhaul dedicado libera canales de clientes usando una vía exclusiva entre nodos Mesh."
+        },
+        { text: "Un sistema WiFi 6E promete 'aliviar la congestión'. ¿Cuál es el mecanismo técnico que permite esto en comparación con WiFi 6 (estándar)?",
+          options: ["El uso de la banda de 2.4 GHz con canales de 160 MHz.", "La apertura del espectro en la banda exclusiva de 6 GHz.", "La eliminación total de la necesidad de routers.", "El aumento de la potencia de transmisión a niveles industriales."],
+          correct: "b",
+          explanation: "Correcta (b): WiFi 6E amplía el espectro abriendo la banda de 6 GHz, diseñada para entornos densos y reducir interferencia."
+        },
+        { text: "Al realizar una 'Auditoría de Obstáculos' antes de desplegar nodos Mesh, ¿qué elemento físico debería evitarse prioritariamente para colocar un nodo satélite detrás de él?",
+          options: ["Una mesa de madera.", "Una pared de hormigón armado o una pecera.", "Una cortina de tela delgada.", "Una alfombra de lana."],
+          correct: "b",
+          explanation: "Correcta (b): El material identifica espejos, peceras, microondas y paredes de hormigón armado como obstáculos críticos."
+        },
+        { text: "En el 'Caso Práctico: Despliegue Híbrido Maestro', se sugiere usar MoCA para el sótano y PLC para el garaje. ¿Cuál es la razón técnica lógica para no usar WiFi en esas áreas?",
+          options: ["El WiFi es demasiado rápido para esas zonas.", "Las barreras físicas (losas de concreto, distancia) causan una atenuación de señal >40dB.", "Los protocolos de seguridad WiFi no funcionan bajo tierra.", "No existen routers WiFi que tengan un color que combine con sótanos."],
+          correct: "b",
+          explanation: "Correcta (b): La obstrucción estructural y distancia crean zonas muertas que requieren infraestructura física (MoCA o PLC)."
+        },
+        { text: "¿Qué beneficio aporta el uso de canales de 320 MHz en WiFi 7?",
+          options: ["Permite que la señal atraviese muros de plomo.", "Duplica el ancho de banda por canal comparado con estándares previos, ideal para múltiples dispositivos 4K/8K.", "Reduce el consumo de batería de los dispositivos en un 90%.", "Hace que la red sea invisible para los vecinos."],
+          correct: "b",
+          explanation: "Correcta (b): Los canales de 320 MHz ofrecen el doble de ancho de banda por canal, soportando alta demanda simultánea."
+        },
+        { text: "Según la 'Guía Técnica', ¿cuál es el error más común al intentar optimizar una red doméstica?",
+          options: ["No comprar el router más caro disponible en el mercado.", "No considerar el entorno físico y confiar en una sola tecnología en lugar de un ecosistema híbrido.", "Usar cables de diferentes colores en el rack.", "Instalar demasiados switches PoE en el mismo rack."],
+          correct: "b",
+          explanation: "Correcta (b): La optimización real no es comprar equipo caro, sino desplegar tecnologías adaptadas a cada desafío físico del hogar."
+        }
+    ];
+
+    let userAnswers = new Array(20).fill(null);
+    let currentIndex = 0;
+
+    const questionContainer = document.getElementById('questionContainer');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const resetBtn = document.getElementById('resetBtn');
+    const finalScoreBtn = document.getElementById('finalScoreBtn');
+    const questionCounterSpan = document.getElementById('questionCounter');
+    const liveScoreSpan = document.getElementById('liveScore');
+    const resultsPanel = document.getElementById('resultsPanel');
+
+    function updateLiveScore() {
+        let correctCount = 0;
+        for (let i = 0; i < userAnswers.length; i++) {
+            if (userAnswers[i] && userAnswers[i] === questionsData[i].correct) correctCount++;
+        }
+        liveScoreSpan.textContent = `✅ Aciertos: ${correctCount} / 20`;
+        return correctCount;
+    }
+
+    function saveAnswer(selectedLetter) {
+        userAnswers[currentIndex] = selectedLetter;
+        updateLiveScore();
+        renderCurrentQuestion();
+    }
+
+    function renderCurrentQuestion() {
+        const q = questionsData[currentIndex];
+        const selected = userAnswers[currentIndex];
+        const letters = ['a', 'b', 'c', 'd'];
+        let optionsHtml = '';
+        q.options.forEach((opt, idx) => {
+            const letter = letters[idx];
+            const isChecked = (selected === letter);
+            optionsHtml += `
+                <div class="option" data-letter="${letter}">
+                    <input type="radio" name="question" value="${letter}" id="opt_${letter}" ${isChecked ? 'checked' : ''}>
+                    <label for="opt_${letter}"><strong>${letter.toUpperCase()})</strong> ${opt}</label>
+                </div>
+            `;
+        });
+
+        let feedbackHtml = '';
+        if (selected) {
+            const isCorrect = (selected === q.correct);
+            const correctLetter = q.correct;
+            const correctText = q.options[letters.indexOf(correctLetter)];
+            const explanation = q.explanation;
+            if (isCorrect) {
+                feedbackHtml = `<div class="feedback correct">✅ <strong>¡Correcto!</strong> ${explanation}</div>`;
+            } else {
+                feedbackHtml = `<div class="feedback incorrect">❌ <strong>Incorrecto.</strong> La respuesta correcta es ${correctLetter.toUpperCase()}) ${correctText}.<br>${explanation}</div>`;
+            }
+        } else {
+            feedbackHtml = `<div class="feedback" style="border-left-color:#ffcc88; background:#fff5e6;">⚡ Selecciona una opción para ver la retroalimentación.</div>`;
+        }
+
+        const html = `
+            <div class="question-card">
+                <div class="question-text">${q.text}</div>
+                <div class="options" id="optionsContainer">
+                    ${optionsHtml}
+                </div>
+                ${feedbackHtml}
+            </div>
+        `;
+        questionContainer.innerHTML = html;
+
+        // Event listeners
+        const optionDivs = document.querySelectorAll('.option');
+        optionDivs.forEach(div => {
+            const radio = div.querySelector('input[type="radio"]');
+            const letter = div.getAttribute('data-letter');
+            if (radio) {
+                radio.addEventListener('change', () => {
+                    if (radio.checked) saveAnswer(letter);
+                });
+            }
+            div.addEventListener('click', (e) => {
+                if (e.target.tagName !== 'INPUT') {
+                    const radioInside = div.querySelector('input');
+                    if (radioInside && !radioInside.checked) {
+                        radioInside.checked = true;
+                        saveAnswer(letter);
+                    }
+                }
+            });
+        });
+
+        questionCounterSpan.textContent = `Pregunta ${currentIndex+1} / 20`;
+    }
+
+    function showFinalResults() {
+        let correctCount = 0;
+        let detailsHtml = '';
+        for (let i = 0; i < questionsData.length; i++) {
+            const q = questionsData[i];
+            const userAns = userAnswers[i];
+            const isCorrect = (userAns === q.correct);
+            if (isCorrect) correctCount++;
+            const statusIcon = isCorrect ? '✅' : '❌';
+            const userShow = userAns ? userAns.toUpperCase() : '—';
+            const correctShow = q.correct.toUpperCase();
+            detailsHtml += `
+                <div class="result-item">
+                    <span style="min-width: 30px;">${statusIcon}</span>
+                    <span><strong>Pregunta ${i+1}</strong> (Tu respuesta: ${userShow} / Correcta: ${correctShow})</span>
+                </div>
+            `;
+        }
+        const percent = Math.round((correctCount / 20) * 100);
+        resultsPanel.innerHTML = `
+            <h3>📊 Resultado final</h3>
+            <div class="result-summary">🎯 Aciertos: ${correctCount} de 20 (${percent}%)</div>
+            <div class="result-detail">${detailsHtml}</div>
+            <button id="closeResultsBtn" class="btn btn-secondary" style="margin-top: 10px; width:100%;">✖ Cerrar resumen</button>
+        `;
+        resultsPanel.style.display = 'block';
+        document.getElementById('closeResultsBtn')?.addEventListener('click', () => {
+            resultsPanel.style.display = 'none';
+        });
+        alert(`📊 Cuestionario completado.\nAciertos: ${correctCount} de 20 (${percent}%)\nRevisa el resumen detallado en pantalla.`);
+    }
+
+    function nextQuestion() {
+        if (currentIndex < 19) {
+            currentIndex++;
+            renderCurrentQuestion();
+        } else {
+            const unanswered = userAnswers.filter(a => a === null).length;
+            if (unanswered > 0) {
+                if (confirm(`Aún tienes ${unanswered} pregunta(s) sin responder. ¿Deseas finalizar de todas formas? Las no respondidas se contarán como incorrectas.`)) {
+                    showFinalResults();
+                }
+            } else {
+                showFinalResults();
+            }
+        }
+    }
+
+    function prevQuestion() {
+        if (currentIndex > 0) {
+            currentIndex--;
+            renderCurrentQuestion();
+        } else {
+            alert("Ya estás en la primera pregunta.");
+        }
+    }
+
+    function resetQuiz() {
+        if (confirm("¿Reiniciar todo el cuestionario? Se perderán todas las respuestas.")) {
+            userAnswers = new Array(20).fill(null);
+            currentIndex = 0;
+            resultsPanel.style.display = 'none';
+            updateLiveScore();
+            renderCurrentQuestion();
+        }
+    }
+
+    prevBtn.addEventListener('click', prevQuestion);
+    nextBtn.addEventListener('click', nextQuestion);
+    resetBtn.addEventListener('click', resetQuiz);
+    finalScoreBtn.addEventListener('click', showFinalResults);
+
+    renderCurrentQuestion();
+    updateLiveScore();
+</script>
+</body>
+</html>
